@@ -11,10 +11,10 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from foundations.__main__ import ANALYSES  # noqa: E402
 
-TITLES = {"insurance": "Health insurance", "loan": "Personal loans", "visa": "Work visas"}
+TITLES = {"insurance": "Health insurance", "loan": "Personal loans", "visa": "Work visas", "churn": "Bank customers who leave", "news": "Stock news"}
 
 st.set_page_config(page_title="AI and ML foundations", layout="centered")
-st.title("Three questions, answered with data")
+st.title("Five questions, answered with data")
 st.caption("Coursework on teaching datasets. The numbers describe those datasets only.")
 
 name = st.selectbox("Analysis", list(ANALYSES), format_func=TITLES.get)

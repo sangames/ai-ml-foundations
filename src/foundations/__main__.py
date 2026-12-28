@@ -4,9 +4,9 @@ import argparse
 import json
 from pathlib import Path
 
-from . import insurance, loan, visa
+from . import churn, insurance, loan, news, visa
 
-ANALYSES = {"insurance": insurance, "loan": loan, "visa": visa}
+ANALYSES = {"insurance": insurance, "loan": loan, "visa": visa, "churn": churn, "news": news}
 
 
 def main(argv: list[str] | None = None) -> None:

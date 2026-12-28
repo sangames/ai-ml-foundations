@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from foundations import insurance, loan, visa
+from foundations import churn, insurance, loan, news, visa
 from foundations.__main__ import ANALYSES, main
 
 RNG = np.random.default_rng(0)
@@ -66,6 +66,26 @@ def test_visa_treats_a_negative_staff_count_as_unknown():
     df = visa_rows(4)
     df.loc[0, "no_of_employees"] = -5
     assert visa.prepare(df)["no_of_employees"].isna().tolist() == [True, False, False, False]
+
+
+def test_churn_finds_the_real_rule_without_country_or_gender(tmp_path):
+    n = 600
+    df = pd.DataFrame({name: RNG.integers(0, 5, n) for name in churn.FEATURES})
+    df["Age"] = RNG.integers(18, 80, n)
+    df["Geography"], df["Gender"] = RNG.choice(["F", "S"], n), RNG.choice(["Female", "Male"], n)
+    df[churn.TARGET] = (df["Age"] > 60).astype(int)
+    df.to_csv(tmp_path / churn.FILE, index=False)
+    result = churn.run(tmp_path)
+    assert result["roc_auc"] > 0.95
+    assert not set(churn.PERSONAL) & set(churn.FEATURES)
+
+
+def test_news_scores_every_item_once(tmp_path):
+    words = {-1: "shares fell on weak sales", 0: "the company held a meeting", 1: "shares rose on strong sales"}
+    rows = [{"Date": f"2019-01-{day:02}", "News": text, "Label": label} for day in range(1, 21) for label, text in words.items()]
+    pd.DataFrame(rows).to_csv(tmp_path / news.FILE, index=False)
+    result = news.run(tmp_path)
+    assert (result["rows"], result["days"], result["accuracy"]) == (60, 20, 1.0)
 
 
 def test_wrong_or_missing_files_stop_with_a_message(tmp_path, capsys):

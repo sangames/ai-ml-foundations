@@ -1,6 +1,6 @@
 # AI and ML foundations
 
-Three small analyses. Each starts from one question, runs from the command line and ends in a short report.
+Five small analyses. Each starts from one question, runs from the command line and ends in a short report.
 
 These began as coursework notebooks in the Post Graduate Program in AI and Machine Learning (Great Learning, University of Texas at Austin). I rebuilt them as one tested package.
 
@@ -9,6 +9,8 @@ These began as coursework notebooks in the Post Graduate Program in AI and Machi
 | Do smokers cost a health insurer more? | Welch's t-test, rank test | [Yes, by about $23,600 on average](reports/insurance.md) |
 | Who accepts a personal loan? | Decision tree | [High income with higher education or a larger family](reports/loan.md) |
 | Which work visas get denied? | Gradient boosting | [The model finds about two in three denials](reports/visa.md) |
+| Which bank customers will leave? | Gradient boosting | [The model finds about 85%, with many false alarms](reports/churn.md) |
+| Can word counts sort good stock news from bad? | TF-IDF, logistic regression | [Barely](reports/news.md) |
 
 ## Run it
 
@@ -33,4 +35,4 @@ The page shows the saved reports, so it needs no data.
 ## Limits
 
 - These are teaching datasets. The findings describe the files, not the wider world.
-- The models are worked examples. None should decide a loan or a visa.
+- The models are worked examples. None should decide a loan or a visa, or guide an investment.

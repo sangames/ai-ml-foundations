@@ -1,0 +1,10 @@
+{
+  "test_rows": 2000,
+  "left_in_test": 407,
+  "found": 344,
+  "false_alarms": 588,
+  "threshold": 0.13,
+  "roc_auc": 0.849,
+  "training_roc_auc_without_country_and_gender": 0.845,
+  "training_roc_auc_with_country_and_gender": 0.864
+}
