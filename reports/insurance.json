@@ -1,0 +1,22 @@
+{
+  "rows": 1337,
+  "charges_smokers_minus_others": {
+    "difference": 23609.5715250239,
+    "interval_95": [
+      22190.790085705026,
+      25028.352964342776
+    ],
+    "p_value": 3.1308603873637337e-103,
+    "rank_test_p_value": 2.87350594119607e-130
+  },
+  "bmi_women_minus_men": {
+    "difference": -0.5269146917310046,
+    "interval_95": [
+      -1.1862732952689368,
+      0.1324439118069276
+    ],
+    "p_value": 0.11719006031946078,
+    "rank_test_p_value": 0.13967549436579876
+  },
+  "smoking_by_region_p_value": 0.06354826573182334
+}

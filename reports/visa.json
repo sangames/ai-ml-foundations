@@ -1,0 +1,10 @@
+{
+  "test_rows": 5096,
+  "denied_in_test": 1692,
+  "found": 1094,
+  "false_alarms": 799,
+  "accuracy": 0.726,
+  "balanced_accuracy": 0.706,
+  "roc_auc": 0.781,
+  "accuracy_if_all_certified": 0.668
+}
